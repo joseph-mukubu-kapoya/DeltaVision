@@ -14,7 +14,7 @@
 
 ##  Aperçu de l’application
 
-![Aperçu de DeltaVision](frontend/public/deltavision-hero.png)
+![Capture de l’accueil DeltaVision](frontend/public/deltavision-readme.png)
 
 
 > Importez une vidéo de surveillance pour obtenir le comptage des personnes par IA, l’analyse des files d’attente,
