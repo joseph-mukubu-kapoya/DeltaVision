@@ -399,19 +399,6 @@ Un e-mail est envoyé lorsque :
 
 ---
 
-##  Analyse des coûts
-
-| Scénario | Coût initial | Coût annuel |
-|---|---|---|
-| Prototype étudiant (ce projet) | ₹ 0 | ₹ 0 |
-| Un magasin — 2 caméras (Raspberry Pi) | ₹ 31 370 | ₹ 7 646 |
-| Entreprise — 10 magasins, 40 caméras (Jetson Nano) | ₹ 5 83 000 | ₹ 68 000 |
-| **Solution commerciale** (RetailNext / ShopperTrak) | ₹ 0 | **₹ 7 20 000 – 19 20 000** |
-
-> Par rapport à un abonnement commercial, le déploiement libre est amorti en **moins d’un mois**.
-
----
-
 ##  Limites
 
 | Limite | Cause principale | Mesure d’atténuation |
