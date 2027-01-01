@@ -541,11 +541,11 @@ export default function HomePage() {
           transition={{ delay: 0.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="font-ethnocentric uppercase tracking-[0.035em] text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-cv-text max-w-5xl leading-[1.12] mb-6"
         >
-          Comptez chaque{' '}
+          Comprenez les{' '}
           <span className="relative">
-            <span className="font-xirod bg-gradient-to-r from-cv-accent via-cv-amber to-cv-green bg-clip-text text-[0.82em] text-transparent">personne</span>
+            <span className="font-xirod bg-gradient-to-r from-cv-accent via-cv-amber to-cv-green bg-clip-text text-[0.82em] text-transparent">flux.</span>
           </span>
-          <br />à chaque image.
+          <br />Optimisez les files.
         </motion.h1>
 
         <motion.p initial={false} animate={{ opacity: 1, y: 0 }}
