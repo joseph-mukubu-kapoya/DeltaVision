@@ -23,7 +23,6 @@
 <br/>
 <!--
 [![Démo en ligne](https://img.shields.io/badge/🚀_Démo_en_ligne-Ouvrir-6C63FF?style=for-the-badge)](https://crowdvision.vercel.app)
-[![Colab](https://img.shields.io/badge/Ouvrir_dans-Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com)
 -->
 </div>
 
@@ -90,8 +89,16 @@ Aucune installation de Python ni utilisation d’un notebook Jupyter n’est né
 | **Temps de présence et d’attente** | Chronomètre par identifiant de suivi lorsqu’une personne se trouve dans une zone de file. La moyenne évolue en direct dans l’interface. |
 | **Moteur d’alertes intelligentes** | Bannière visuelle, e-mail Gmail et signal sonore. Temporisation configurable (de l’alerte immédiate à 120 s) pour limiter les alertes répétées. |
 | **Carte de fréquentation** | Accumulateur Float32 incrémenté à chaque centroïde, lissé par un filtre gaussien (σ=40), puis affiché avec la palette JET. |
-| **Export ONNX** | `model.export(format='onnx', opset=12, simplify=True)`. Environ 1,3× plus rapide que PyTorch sur processeur. |
 | **Plusieurs caméras** | Deux flux traités dans la même boucle. `np.hstack` assemble les images et les totaux d’entrées/sorties sont combinés. |
+
+### Justification des choix de modèles et méthodes
+
+| Choix | Justification |
+|---|---|
+| **YOLOv8n préentraîné sur COCO** | La variante « nano » privilégie un coût d’inférence réduit. Le filtre `classes=[0]` ne conserve que les personnes, déjà présentes dans COCO. Ce choix vise l’exécution sur CPU ou GPU modeste ; il ne prétend pas être le meilleur modèle selon un benchmark comparatif. |
+| **ByteTrack** | Le suivi associe les détections entre les images et conserve des identifiants utiles au comptage de franchissements et au calcul du temps passé dans une file, sans ajouter un modèle de réidentification. |
+| **Lignes et zones polygonales OpenCV** | Ces règles géométriques sont configurables, explicables et peu coûteuses à calculer ; elles ne nécessitent pas d’entraînement. |
+| **Pas de fine-tuning** | Le besoin actuel est de détecter la classe générique « personne », déjà couverte par COCO. Un fine-tuning ne serait justifié qu’après une évaluation annotée montrant une précision ou un rappel insuffisant dans les conditions réelles du site. |
 
 ###  Application web
 
@@ -105,9 +112,9 @@ Aucune installation de Python ni utilisation d’un notebook Jupyter n’est né
 | **Graphiques analytiques** | Séries temporelles Recharts : fréquentation, flux d’entrées/sorties et FPS, répartis sur trois onglets et chargés depuis `frame_stats.csv`. |
 | **Archive ZIP en un clic** | Tous les résultats sont regroupés et téléchargeables dès la fin du traitement. |
 
-###  Tests des cas difficiles
+###  Scénarios de validation à réaliser
 
-Le système a été testé sur cinq scénarios synthétiques générés avec OpenCV :
+Les scénarios ci-dessous constituent un protocole de validation proposé. Le dépôt ne fournit pas encore de résultats mesurés ni de script automatisant ces essais.
 
 | Scénario | Simulation |
 |---|---|
@@ -169,8 +176,8 @@ Le système a été testé sur cinq scénarios synthétiques générés avec Ope
 ### Serveur
 | Technologie | Version | Rôle |
 |---|---|---|
-| Python | 3.13 | Langage principal |
-| YOLOv8n (Ultralytics) | ≥ 8.3.0 | Détection des personnes, modèle préentraîné COCO |
+| Python | 3.12 (testé avec 3.12.16) | Langage principal |
+| YOLOv8n (Ultralytics) | 8.4.271 | Détection des personnes, modèle préentraîné COCO |
 | ByteTrack | intégré | Suivi multi-objets avec filtre de Kalman |
 | OpenCV | 4.10 | Lecture, dessin, écriture vidéo et transformations des images |
 | NumPy | 1.26+ | Calcul des centroïdes et accumulation de la carte de fréquentation |
@@ -180,7 +187,7 @@ Le système a été testé sur cinq scénarios synthétiques générés avec Ope
 | FastAPI | 0.111 | API REST asynchrone et diffusion SSE |
 | uvicorn | 0.30 | Serveur de production ASGI |
 | smtplib | bibliothèque standard | Alertes e-mail Gmail via SMTP SSL, port 465 |
-| ONNX Runtime | opset 12 | Inférence optimisée et déploiement en périphérie |
+| PyTorch (dépendance Ultralytics) | Selon la version CPU/CUDA installée | Inférence sur CUDA si PyTorch le détecte, sinon sur CPU |
 
 ### Interface web
 | Technologie | Version | Rôle |
@@ -207,7 +214,7 @@ Le système a été testé sur cinq scénarios synthétiques générés avec Ope
 
 ##  Indicateurs d’évaluation
 
-> **Aucun entraînement personnalisé.** YOLOv8n utilise des poids préentraînés sur COCO. Ces indicateurs évaluent la précision de l’inférence sur des vidéos de test.
+> **Aucun entraînement personnalisé.** YOLOv8n utilise des poids préentraînés sur COCO. Les plages ci-dessous sont des repères indicatifs, pas des résultats mesurés par ce dépôt.
 
 | Indicateur | Catégorie | Plage attendue | Signification |
 |---|---|---|---|
@@ -226,7 +233,7 @@ Le système a été testé sur cinq scénarios synthétiques générés avec Ope
 ```
 DeltaVision/
 │
-├──  Team9_FINAL_COLAB.ipynb          Pipeline Colab autonome en 17 cellules
+├──  queue-management-demo.mp4        Vidéo d’entrée de démonstration
 │
 ├──  frontend/                         Application Next.js → déploiement sur Vercel
 │   ├── app/
@@ -266,7 +273,7 @@ DeltaVision/
 ##  Installation
 
 ### Prérequis
-- Python 3.10 ou version ultérieure
+- Python 3.12 (version testée : 3.12.16)
 - Node.js 18 ou version ultérieure
 - Git
 
@@ -287,9 +294,8 @@ python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # macOS / Linux
 
-# Installer toutes les dépendances
-pip install fastapi uvicorn[standard] python-multipart ultralytics \
-            opencv-python-headless numpy pandas matplotlib scipy Pillow aiofiles
+# Installer les dépendances épinglées
+pip install -r requirements.txt
 
 # Configurer l’environnement
 copy .env.example .env         # Windows
@@ -304,6 +310,8 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
  Vérification : `http://127.0.0.1:8000/health` → `{"status":"ok"}`
 
 > Au premier lancement, les poids YOLOv8n (environ 6 Mo) sont téléchargés automatiquement.
+
+> Les dépendances directes sont épinglées dans `requirements.txt`. La version de PyTorch dépend de la configuration CPU/CUDA ; pour documenter une mesure, consignez `torch.__version__`, `torch.cuda.is_available()`, la résolution vidéo et le FPS obtenu.
 
 ### Étape 3 — Interface web (terminal 2)
 
@@ -323,15 +331,15 @@ npm run dev
 
  Ouvrir : `http://localhost:3000`
 
-### Étape 4 — Ajouter la vidéo de démonstration
+### Étape 4 — Ajouter une vidéo à la démonstration de la page d’accueil
 
-Copiez la vidéo annotée produite par le pipeline Colab dans :
+Cette étape est facultative et ne concerne que la vidéo de démonstration affichée sur la page d’accueil. Placez une vidéo déjà annotée dans :
 
 ```
 frontend/public/demo-retail.mp4
 ```
 
-La section de démonstration de la page d’accueil la lira automatiquement.
+La page d’accueil la lira automatiquement. Pour analyser une vidéo, importez-la depuis le tableau de bord ; aucun notebook Colab n’est nécessaire.
 
 ---
 
@@ -406,7 +414,7 @@ Un e-mail est envoyé lorsque :
 | La détection nocturne baisse d’environ 20 % | YOLOv8n a été entraîné sur des images COCO prises de jour | Utiliser une caméra de surveillance infrarouge dans les environnements sombres |
 | Les fortes occultations provoquent des changements d’identifiant | Des corps qui se chevauchent à plus de 60 % perturbent la NMS | Installer la caméra en hauteur (60–90°) |
 | Pas de réidentification entre caméras | Les identifiants ByteTrack sont propres à chaque flux | Ajouter des embeddings OSNet avec deep-sort-realtime |
-| Traitement sur processeur : 4–8 FPS | Pas d’accélération GPU sur Raspberry Pi | Utiliser l’export ONNX (+1,3×) ou Jetson Nano (20–25 FPS) |
+| Débit non caractérisé sur le matériel cible | Le FPS dépend du processeur ou GPU, de la résolution et de la vidéo | Mesurer le FPS et la mémoire sur l’équipement visé ; le code choisit CUDA si PyTorch le détecte, sinon le CPU |
 | Un seul processus de traitement | Une seule vidéo à la fois | Ajouter Celery et Redis pour le traitement simultané |
 | Mise en veille de l’offre gratuite Railway | Le conteneur s’arrête après environ 10 min d’inactivité | Passer à Railway Hobby (5 $/mois) |
 | Fichiers perdus au redémarrage | Stockage temporaire Railway | Télécharger l’archive ZIP dès la fin du traitement |

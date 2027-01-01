@@ -1,52 +1,37 @@
-# /public/ folder — Static Assets
+# Ressources statiques — vidéos de démonstration
 
-## How to add your real annotated video
+Les vidéos de démonstration affichées sur la page d’accueil sont facultatives. Elles sont distinctes des vidéos importées dans le tableau de bord pour l’analyse. Aucun notebook Colab n’est fourni ni requis : le backend utilise YOLOv8n préentraîné.
 
-Place your annotated output video (from the Colab pipeline) in this folder.
+## Noms de fichiers attendus
 
-### File names expected:
+| Fichier | Onglet affiché |
+|---|---|
+| `demo-retail.mp4` | Commerce |
+| `demo-event.mp4` | Événementiel |
+| `demo-corridor.mp4` | Couloir |
 
-| Filename              | Tab shown on website     |
-|-----------------------|--------------------------|
-| `demo-retail.mp4`     | Retail Store tab         |
-| `demo-event.mp4`      | Event Gate tab           |
-| `demo-corridor.mp4`   | Corridor tab             |
+## Ajouter une vidéo annotée
 
-### Steps:
+1. Placez une vidéo déjà annotée dans `frontend/public/`.
+2. Nommez-la `demo-retail.mp4` pour l’onglet Commerce.
+3. Pour alimenter les trois onglets, ajoutez également `demo-event.mp4` et `demo-corridor.mp4`.
+4. Redémarrez `npm run dev` si le serveur ne détecte pas automatiquement les nouveaux fichiers.
 
-1. Run the Colab notebook on your test video (Cell 10 or Cell 11)
-2. Download the output: `output/real_video_output.mp4` or `output/uploaded_output.mp4`
-3. Rename it to `demo-retail.mp4`
-4. Copy it into THIS folder (`crowdvision/frontend/public/demo-retail.mp4`)
-5. Restart `npm run dev` (or it hot-reloads automatically)
-6. Open http://localhost:3000 — click the "Retail Store" tab in the demo section
+Next.js sert les fichiers de `public/` à la racine du site : `public/demo-retail.mp4` est accessible à `/demo-retail.mp4`.
 
-### If you only have one video:
+## Utiliser la même vidéo dans les trois onglets
 
-Copy the same file three times:
-```
-copy output_video.mp4 demo-retail.mp4
-copy output_video.mp4 demo-event.mp4
-copy output_video.mp4 demo-corridor.mp4
+Dans PowerShell, depuis ce dossier :
+
+```powershell
+Copy-Item demo-retail.mp4 demo-event.mp4
+Copy-Item demo-retail.mp4 demo-corridor.mp4
 ```
 
-All three tabs will show the same annotated video — that is fine for the demo.
+## Compression
 
-### Why does it work?
+Gardez les vidéos sous 50 Mo pour faciliter leur lecture dans le navigateur. Si nécessaire, compressez-les avec FFmpeg :
 
-Next.js serves everything in `/public/` as static files at the root URL.
-So `public/demo-retail.mp4` becomes `http://localhost:3000/demo-retail.mp4`.
-The `<video src="/demo-retail.mp4">` in `app/page.tsx` loads it directly.
-
-### File size note:
-
-Keep videos under 50 MB for smooth browser playback.
-If your video is larger, compress it first:
+```bash
+ffmpeg -i video-source.mp4 -vf "format=yuv420p" -c:v libx264 -crf 28 -c:a aac -movflags +faststart demo-retail.mp4
 ```
-ffmpeg -i input.mp4 -vcodec libx264 -crf 28 demo-retail.mp4
-```
-
-
-ffmpeg -i input_video.mp4 -vf "format=yuv420p" -vcodec libx264 -acodec aac -movflags +faststart final.mp4
-
-do this for browser play video 

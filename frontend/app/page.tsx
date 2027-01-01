@@ -126,25 +126,7 @@ function RealVideoDemo() {
           viewport={{ once: true }} className="lg:col-span-3"
         >
           <div className="relative rounded-2xl overflow-hidden border border-cv-border bg-black scanlines">
-            {/*
-              ════════════════════════════════════════════
-              HOW TO ADD YOUR REAL ANNOTATED VIDEO:
-              ════════════════════════════════════════════
-              1. Run the Colab pipeline on your video
-              2. Download the annotated output MP4
-              3. Copy/paste it into:
-                 crowdvision/frontend/public/demo-retail.mp4
-              4. For 3 tabs, add 3 videos:
-                 public/demo-retail.mp4
-                 public/demo-event.mp4
-                 public/demo-corridor.mp4
-              If you only have 1 video, use same file for all.
-              ════════════════════════════════════════════
-            */}
-            {/* ── VIDEO PLAYER ──────────────────────────────────────────
-                File must be at: crowdvision/frontend/public/demo-event.mp4
-                (and demo-retail.mp4, demo-corridor.mp4 for the other tabs)
-                ──────────────────────────────────────────────────────── */}
+            {/* Les vidéos annotées de démonstration sont facultatives et se placent dans public/. */}
             {!videoError ? (
               <video
                 ref={videoRef}
@@ -329,7 +311,7 @@ function Features() {
     { icon: MapPin,    title: 'Comptage par zone', desc: 'Définissez des zones de forme libre et suivez leur fréquentation en temps réel.', tag: 'ZONES', g: 'from-amber-800 to-yellow-500' },
     { icon: Clock,     title: 'Temps de présence', desc: 'Mesurez le temps passé dans une file et suivez son évolution en direct.', tag: 'MESURE', g: 'from-yellow-800 to-amber-500' },
     { icon: Shield,    title: 'Alertes intelligentes', desc: 'Déclenchez une alerte uniquement si un seuil est dépassé pendant une durée définie.', tag: 'ALERTES', g: 'from-green-800 to-lime-600' },
-    { icon: Cpu,       title: 'Exécution en périphérie', desc: 'Export ONNX et comparaison des performances sur différents appareils.', tag: 'ONNX', g: 'from-emerald-800 to-green-500' },
+    { icon: Cpu,       title: 'CPU ou GPU', desc: 'Le traitement utilise CUDA si PyTorch le détecte, sinon le CPU.', tag: 'MATÉRIEL', g: 'from-emerald-800 to-green-500' },
     { icon: BarChart3, title: 'Rapports détaillés', desc: 'Tableau de bord, carte de fréquentation, journaux CSV et indicateurs d’évaluation.', tag: 'DONNÉES', g: 'from-lime-900 to-amber-600' },
   ];
   return (
@@ -375,7 +357,7 @@ function Outputs() {
     { icon: Film, t: 'Vidéo annotée (MP4)', d: 'Détections, identifiants de suivi, zones et alertes intégrés.' },
     { icon: MapPin, t: 'Carte de fréquentation (PNG)', d: 'Visualisez les zones les plus fréquentées.' },
     { icon: BarChart3, t: 'Tableau de bord analytique', d: 'Flux entrants et sortants, fréquentation, zones et alertes.' },
-    { icon: Cpu, t: 'Comparatif ONNX', d: 'Comparez les performances selon la plateforme utilisée.' },
+    { icon: Cpu, t: 'Cadence d’analyse', d: 'Suivez le nombre d’images traitées par seconde pendant l’analyse.' },
     { icon: FileText, t: 'Journaux CSV', d: 'Données par image, passages, temps de présence et alertes.' },
     { icon: Download, t: 'Archive complète', d: 'Retrouvez tous les résultats dans un fichier ZIP.' },
   ];
