@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #12150F; }
+::-webkit-scrollbar-thumb { background: #353B27; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B6CE3A; }
+
+/* ── Selection ────────────────────────────────────────────── */
+::selection { background: rgba(182, 206, 58, 0.35); color: #F3F0E3; }
+
+/* ── Scan line overlay effect ─────────────────────────────── */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(182, 206, 58, 0.025) 2px,
+    rgba(182, 206, 58, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Noise texture overlay ────────────────────────────────── */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Gradient mesh background ─────────────────────────────── */
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 75% 48% at 16% 0%, rgba(182, 206, 58, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 40% at 88% 82%, rgba(127, 166, 138, 0.08) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 52% at 55% 45%, rgba(210, 163, 59, 0.045) 0%, transparent 72%),
+    #0B0D09;
+}
+
+/* ── Glowing border ───────────────────────────────────────── */
+.glow-border {
+  border: 1px solid rgba(182, 206, 58, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(182, 206, 58, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.glow-border:hover {
+  border-color: rgba(182, 206, 58, 0.52);
+  box-shadow:
+    0 0 0 1px rgba(182, 206, 58, 0.12),
+    0 0 24px rgba(182, 206, 58, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Shared analytics surfaces use restrained olive hardware-like edges. */
+.dashboard-shell .glow-border {
+  border-color: rgba(180, 190, 130, 0.2);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.dashboard-shell .glow-border:hover {
+  border-color: rgba(182, 206, 58, 0.48);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 18px rgba(182, 206, 58, 0.08);
+}
+
+/* ── CCTV grid overlay ────────────────────────────────────── */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(182, 206, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 206, 58, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Stat card number animation ───────────────────────────── */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Upload drop zone ─────────────────────────────────────── */
+.drop-zone {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drop-zone.dragging {
+  border-color: rgba(182, 206, 58, 0.85);
+  background: rgba(182, 206, 58, 0.06);
+  box-shadow: 0 0 40px rgba(182, 206, 58, 0.16);
+}
+
+/* ── Alert pulse ──────────────────────────────────────────── */
+.alert-pulse {
+  animation: alertPulse 1.5s ease-in-out infinite;
+}
+@keyframes alertPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+/* ── Progress bar shimmer ─────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(182, 206, 58, 0.08) 25%,
+    rgba(182, 206, 58, 0.25) 50%,
+    rgba(182, 206, 58, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Video canvas container ───────────────────────────────── */
+.video-container {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+}
+
+/* ── Heatmap canvas ───────────────────────────────────────── */
+canvas.heatmap {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* ── Chart tooltip ────────────────────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #1B1F14 !important;
+  border: 1px solid #353B27 !important;
+  border-radius: 8px !important;
+  color: #F3F0E3 !important;
+}
+
+/* ── Typing cursor ────────────────────────────────────────── */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Zone badge ───────────────────────────────────────────── */
+.zone-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-stage {
+  isolation: isolate;
+  background-image:
+    linear-gradient(90deg, rgba(11, 13, 9, 0.76), rgba(11, 13, 9, 0.45) 50%, rgba(11, 13, 9, 0.72)),
+    linear-gradient(180deg, rgba(11, 13, 9, 0.28), rgba(11, 13, 9, 0.56) 72%, #0B0D09),
+    url('/deltavision-hero.png');
+  background-position: center, center, center 38%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero-stage::before,
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  inset: 9% max(1rem, calc((100% - 1120px) / 2)) 17%;
+  border: 1px solid rgba(182, 206, 58, 0.12);
+  border-radius: 2rem;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-stage::before {
+  background:
+    linear-gradient(rgba(182, 206, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 206, 58, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 48%, rgba(182, 206, 58, 0.09), transparent 63%);
+  background-size: 46px 46px, 46px 46px, auto;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+}
+
+.hero-stage::after {
+  inset: 13% max(2rem, calc((100% - 1040px) / 2)) 21%;
+  border-color: rgba(210, 163, 59, 0.13);
+  border-radius: 1.5rem;
+}
