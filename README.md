@@ -12,9 +12,9 @@
 
 ### Comptage de personnes en temps réel et gestion des files d’attente
 
-##  Vidéo de démonstration
+##  Aperçu de l’application
 
-![Démonstration](https://github.com/user-attachments/assets/4f4272eb-12e1-4131-93d3-3a1bf3a3942f)
+![Aperçu de DeltaVision](frontend/public/deltavision-hero.png)
 
 
 > Importez une vidéo de surveillance pour obtenir le comptage des personnes par IA, l’analyse des files d’attente,
